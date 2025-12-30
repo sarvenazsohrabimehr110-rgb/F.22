@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شهر اعداد - بازی آموزشی کلاس دوم ۶ مدرسه جورابچیان</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* فونت‌های فارسی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #4ECDC4;
+            --primary-orange: #FF6B6B;
+            --primary-yellow: #FFD166;
+            --primary-green: #06D6A0;
+            --primary-purple: #9D4EDD;
+            --light-bg: #F0F7FF;
+            --dark-text: #2D3748;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        /* صفحه ورود */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+        
+        .city-background {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            overflow: hidden;
+        }
+        
+        .building {
+            position: absolute;
+            bottom: 0;
+            background-color: var(--primary-blue);
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .building:nth-child(1) {
+            left: 5%;
+            width: 80px;
+            height: 120px;
+            background-color: var(--primary-purple);
+            animation-delay: 0s;
+        }
+        
+        .building:nth-child(2) {
+            left: 15%;
+            width: 100px;
+            height: 180px;
+            background-color: var(--primary-green);
+            animation-delay: 0.5s;
+        }
+        
+        .building:nth-child(3) {
+            left: 30%;
+            width: 120px;
+            height: 220px;
+            background-color: var(--primary-yellow);
+            animation-delay: 1s;
+        }
+        
+        .building:nth-child(4) {
+            left: 50%;
+            width: 90px;
+            height: 160px;
+            background-color: var(--primary-orange);
+            animation-delay: 1.5s;
+        }
+        
+        .building:nth-child(5) {
+            left: 65%;
+            width: 110px;
+            height: 200px;
+            background-color: var(--primary-blue);
+            animation-delay: 2s;
+        }
+        
+        .building:nth-child(6) {
+            left: 80%;
+            width: 70px;
+            height: 140px;
+            background-color: var(--primary-purple);
+            animation-delay: 2.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .title {
+            font-family: 'Lalezar', cursive;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary-orange), var(--primary-yellow), var(--primary-green), var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-purple);
+            font-weight: bold;
+            z-index: 10;
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .input-container {
+            margin-bottom: 30px;
+        }
+        
+        .input-container label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: var(--dark-text);
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .input-container input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3rem;
+            border: 3px solid var(--primary-blue);
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .input-container input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.2);
+        }
+        
+        .start-btn {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4); }
+        }
+        
+        .start-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+        }
+        
+        .credits {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--primary-blue);
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .credits div {
+            margin: 8px 0;
+        }
+        
+        .school-info {
+            font-weight: bold;
+            color: var(--primary-purple);
+            font-size: 1.2rem;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .teacher-name {
+            color: var(--primary-green);
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        /* طراحی */
+        .designer-credit {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            font-family: 'Lalezar', cursive;
+            color: var(--primary-purple);
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* صفحه اصلی */
+        #main-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h1 {
+            font-family: 'Lalezar', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .player-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .player-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--dark-text);
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .city-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .game-building {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .game-building:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .building-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .game-building h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .game-building p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .building-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        /* استایل‌های بازی‌ها */
+        .game-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .back-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background-color: #3db8b0;
+        }
+        
+        .game-title {
+            font-family: 'Lalezar', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+        }
+        
+        .game-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-instruction {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+            max-width: 800px;
+            line-height: 1.6;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .game-area {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* پیام‌های واکنشی زیبا */
+        .custom-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            color: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            font-size: 1.8rem;
+            font-family: 'Lalezar', cursive;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: alertPop 0.5s ease-out;
+            min-width: 300px;
+            max-width: 500px;
+            border: 4px solid white;
+        }
+        
+        .custom-alert.error {
+            background: linear-gradient(135deg, var(--primary-orange), #ff5252);
+        }
+        
+        .custom-alert.info {
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-orange));
+        }
+        
+        @keyframes alertPop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            70% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .alert-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .alert-close {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .alert-close:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* موبایل بهینه‌سازی */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+                padding: 8px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .login-box {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .city-map {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-instruction {
+                font-size: 1.3rem;
+            }
+            
+            .custom-alert {
+                width: 90%;
+                padding: 20px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* بازی ۱: برج جدول‌بندی */
+        #tower-game .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tower {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .floor {
+            width: 220px;
+            height: 80px;
+            background-color: var(--primary-blue);
+            margin-bottom: 5px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .floor.hundreds {
+            background-color: var(--primary-purple);
+        }
+        
+        .floor.tens {
+            background-color: var(--primary-green);
+        }
+        
+        .floor.ones {
+            background-color: var(--primary-orange);
+        }
+        
+        .number-pieces {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .piece {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-yellow);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            font-family: 'Lalezar', cursive;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .piece.dragging {
+            opacity: 0.7;
+        }
+        
+        /* بازی ۲: قلعه بلوک‌ساز */
+        .blocks-toolbox {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .block-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .block-item:hover {
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+        
+        .block-visual {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .hundred-block {
+            background-color: var(--primary-purple);
+        }
+        
+        .ten-block {
+            background-color: var(--primary-green);
+        }
+        
+        .one-block {
+            background-color: var(--primary-orange);
+        }
+        
+        .build-zone {
+            min-height: 200px;
+            border: 3px dashed var(--primary-blue);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .blocks-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .blocks-controls button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .clear-btn {
+            background-color: #f0f0f0;
+            color: var(--dark-text);
+        }
+        
+        .clear-btn:hover {
+            background-color: #ddd;
+        }
+        
+        .check-btn {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .check-btn:hover {
+            background-color: #05c18c;
+        }
+        
+        /* بازی ۳: بازار خرید */
+        .market-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .wallet-section {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .wallet-section h3 {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+        
+        .money-items {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .money-item {
+            padding: 12px 20px;
+            background-color: var(--primary-yellow);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+        }
+        
+        .money-item:hover {
+            background-color: #ffc145;
+            border-color: var(--primary-orange);
+        }
+        
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .shop-item {
+            background-color: white;
+            border: 3px solid var(--primary-blue);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .shop-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .shop-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .shop-item h4 {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+        
+        .shop-price {
+            font-size: 1.4rem;
+            color: var(--primary-purple);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .buy-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover:not(:disabled) {
+            background-color: #05c18c;
+        }
+        
+        .buy-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .cart-section {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .cart-items {
+            min-height: 100px;
+            border: 3px dashed var(--primary-green);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 2px solid #ddd;
+            font-size: 1.2rem;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .cart-total {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin: 15px 0;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .change-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .change-btn {
+            background-color: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .change-btn:hover {
+            background-color: #8c3cd4;
+        }
+        
+        .change-display {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            font-family: 'Lalezar', cursive;
+        }
+        
+        /* بازی ۴: جنگل رقم‌یاب - طراحی جدید درخت */
+        .forest-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .owl-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 600px;
+        }
+        
+        .owl {
+            font-size: 4rem;
+        }
+        
+        .owl-speech {
+            background-color: white;
+            border: 3px solid var(--primary-yellow);
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 1.6rem;
+            font-family: 'Lalezar', cursive;
+            flex: 1;
+        }
+        
+        .trees-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tree {
+            width: 200px;
+            height: 300px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        /* تنه درخت */
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 80px;
+            width: 40px;
+            height: 100px;
+            background-color: #8B4513;
+            border-radius: 10px;
+            z-index: 1;
+        }
+        
+        /* تاج درخت (برگ‌ها) */
+        .tree-crown {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            z-index: 2;
+        }
+        
+        .tree-crown-layer {
+            position: absolute;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+        }
+        
+        .tree-crown-layer-1 {
+            width: 180px;
+            height: 180px;
+            top: 10px;
+            left: 10px;
+            background-color: #2E8B57;
+        }
+        
+        .tree-crown-layer-2 {
+            width: 150px;
+            height: 150px;
+            top: 25px;
+            left: 25px;
+            background-color: #3CB371;
+        }
+        
+        .tree-crown-layer-3 {
+            width: 120px;
+            height: 120px;
+            top: 40px;
+            left: 40px;
+            background-color: #66CDAA;
+        }
+        
+        /* برگ‌ها با اعداد */
+        .leaves-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 40px;
+        }
+        
+        .leaf {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .leaf:hover {
+            background-color: var(--primary-yellow);
+            transform: scale(1.2);
+            border-color: var(--primary-orange);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .forest-controls {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .score-box, .timer-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .score-box h4, .timer-box h4 {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+        
+        .score-value, .timer-value {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .score-value {
+            color: var(--primary-green);
+        }
+        
+        .timer-value {
+            color: var(--primary-orange);
+        }
+        
+        /* بازی ۵: پارک خط اعداد */
+        .park-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .target-display {
+            background-color: var(--primary-purple);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 2rem;
+            font-family: 'Lalezar', cursive;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .number-line-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px 0;
+        }
+        
+        .number-line {
+            height: 60px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-green));
+            border-radius: 30px;
+            position: relative;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .number-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .marker {
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.2rem;
+        }
+        
+        .slider-container {
+            width: 100%;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 40px;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-orange);
+            cursor: pointer;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        
+        .current-value {
+            text-align: center;
+            font-size: 1.8rem;
+            font-family: 'Lalezar', cursive;
+            color: var(--primary-purple);
+            margin-top: 10px;
+        }
+        
+        .launch-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .ball {
+            font-size: 4rem;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-25px); }
+        }
+        
+        .launch-btn {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .launch-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-5px);
+        }
+        
+        .result-section {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .result-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 180px;
+        }
+        
+        .result-box h4 {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .accuracy-value {
+            color: var(--primary-green);
+        }
+        
+        .distance-value {
+            color: var(--primary-orange);
+        }
+        
+        /* بازی ۶: کارخانه مرتب‌سازی - بهبود یافته */
+        .factory-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .factory-info {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--dark-text);
+            font-family: 'Lalezar', cursive;
+            background-color: var(--light-bg);
+            padding: 15px 30px;
+            border-radius: 15px;
+        }
+        
+        .conveyor-belt {
+            width: 100%;
+            max-width: 800px;
+            height: 120px;
+            background-color: #ddd;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 20px;
+            overflow-x: auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .number-box {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-blue);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            cursor: grab;
+            user-select: none;
+            font-family: 'Lalezar', cursive;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        
+        .number-box:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-yellow);
+        }
+        
+        .number-box.dragging {
+            opacity: 0.7;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .bins-section {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .bin {
+            width: 150px;
+            height: 200px;
+            background-color: var(--light-bg);
+            border: 4px dashed var(--primary-purple);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .bin:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(157, 78, 221, 0.1);
+        }
+        
+        .bin.over {
+            border-color: var(--primary-green);
+            background-color: rgba(6, 214, 160, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .bin-range {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-purple);
+            font-family: 'Lalezar', cursive;
+            text-align: center;
+        }
+        
+        .bin-count {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin: 10px 0;
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .bin-label {
+            font-size: 1.3rem;
+            color: var(--dark-text);
+            font-family: 'Lalezar', cursive;
+        }
+        
+        .factory-controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .next-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Lalezar', cursive;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .next-btn:hover {
+            background-color: #05c18c;
+            transform: translateY(-3px);
+        }
+        
+        .timer-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timer-container h4 {
+            font-family: 'Lalezar', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+        
+        .timer-container .timer-value {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+        }
+        
+        /* سیستم پاداش - گل‌های پرتابی */
+        .reward-flower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 1.8rem;
+            opacity: 0;
+            animation: flowerFloat 4s ease-out forwards;
+        }
+        
+        @keyframes flowerFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) rotate(360deg);
+            }
+        }
+        
+        /* ستاره‌ها */
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .star {
+            font-size: 2.5rem;
+            color: #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .star.active {
+            color: var(--primary-yellow);
+            animation: starPop 0.5s ease;
+        }
+        
+        @keyframes starPop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* انیمیشن کانفتی */
+        .confetti {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            top: -10px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه ورود -->
+    <div id="login-screen">
+        <div class="city-background">
+            <div class="building">۱</div>
+            <div class="building">۲</div>
+            <div class="building">۳</div>
+            <div class="building">۴</div>
+            <div class="building">۵</div>
+            <div class="building">۶</div>
+        </div>
+        
+        <h1 class="title">🏙️ شهر اعداد 🏙️</h1>
+        <div class="subtitle">بازی آموزشی ریاضی کلاس دوم</div>
+        
+        <div class="login-box">
+            <div class="input-container">
+                <label for="student-name">
+                    <i class="bi bi-person-circle"></i> نام دانش‌آموز عزیز:
+                </label>
+                <input type="text" id="student-name" placeholder="مثل: آریا، ثنا، پارسا" maxlength="20">
+            </div>
+            
+            <button id="start-button" class="start-btn">
+                <i class="bi bi-play-fill"></i> ورود به شهر اعداد
+            </button>
+            
+            <div class="credits">
+                <div class="school-info">
+                    <i class="bi bi-heart-fill" style="color: #FF6B6B"></i>
+                    ساخته شده برای دانش‌آموزان کلاس دوم ۶
+                </div>
+                <div class="school-info">مدرسه جورابچیان</div>
+                <div class="teacher-name">
+                    <i class="bi bi-person-badge-fill"></i> آموزگار: سهرابی مهر
+                </div>
+                <div class="designer-credit">
+                    <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحه اصلی با نقشه شهر -->
+    <div id="main-screen">
+        <div class="header">
+            <h1>شهر اعداد - کلاس دوم ۶</h1>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="display-name">دانش‌آموز</div>
+            </div>
+        </div>
+        
+        <div class="city-map">
+            <!-- بازی ۱: برج جدول‌بندی -->
+            <div class="game-building" data-game="tower-game">
+                <div class="building-number">۱</div>
+                <div class="building-icon">🏰</div>
+                <h3>برج جدول‌بندی</h3>
+                <p>اعداد فارسی را به طبقات مناسب ببرید و برج را کامل کنید</p>
+            </div>
+            
+            <!-- بازی ۲: قلعه بلوک‌ساز -->
+            <div class="game-building" data-game="blocks-game">
+                <div class="building-number">۲</div>
+                <div class="building-icon">🧱</div>
+                <h3>قلعه بلوک‌ساز</h3>
+                <p>با مکعب، میله و صفحه اعداد بسازید</p>
+            </div>
+            
+            <!-- بازی ۳: بازار خرید -->
+            <div class="game-building" data-game="market-game">
+                <div class="building-number">۳</div>
+                <div class="building-icon">🛒</div>
+                <h3>بازار خرید</h3>
+                <p>با اسکناس و سکه خرید کنید و باقی‌مانده را حساب کنید</p>
+            </div>
+            
+            <!-- بازی ۴: جنگل رقم‌یاب -->
+            <div class="game-building" data-game="forest-game">
+                <div class="building-number">۴</div>
+                <div class="building-icon">🌳</div>
+                <h3>جنگل رقم‌یاب</h3>
+                <p>رقم صحیح را از بین برگ‌های درخت پیدا کنید</p>
+            </div>
+            
+            <!-- بازی ۵: پارک خط اعداد -->
+            <div class="game-building" data-game="park-game">
+                <div class="building-number">۵</div>
+                <div class="building-icon">🎢</div>
+                <h3>پارک خط اعداد</h3>
+                <p>توپ را به سمت عدد هدف پرتاب کنید</p>
+            </div>
+            
+            <!-- بازی ۶: کارخانه مرتب‌سازی -->
+            <div class="game-building" data-game="factory-game">
+                <div class="building-number">۶</div>
+                <div class="building-icon">🏭</div>
+                <h3>کارخانه مرتب‌سازی</h3>
+                <p>اعداد را بر اساس صدگان مرتب کنید</p>
+            </div>
+        </div>
+        
+        <div class="designer-credit">
+            <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+        </div>
+    </div>
+    
+    <!-- صفحه بازی‌ها -->
+    
+    <!-- بازی ۱: برج جدول‌بندی -->
+    <div id="tower-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">برج جدول‌بندی</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="tower-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                عدد <span id="target-number">۲۳۷</span> را با کشیدن رقم‌ها به طبقات مناسب مرتب کنید.
+                طبقه بالا: صدگان | طبقه وسط: دهگان | طبقه پایین: یکان
+            </div>
+            
+            <div class="game-area">
+                <div class="tower">
+                    <div class="floor hundreds" id="hundreds-floor">صدگان</div>
+                    <div class="floor tens" id="tens-floor">دهگان</div>
+                    <div class="floor ones" id="ones-floor">یکان</div>
+                </div>
+                
+                <div class="number-pieces">
+                    <div class="piece" data-value="2">۲</div>
+                    <div class="piece" data-value="3">۳</div>
+                    <div class="piece" data-value="7">۷</div>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+    
+    <!-- بازی ۲: قلعه بلوک‌ساز -->
+    <div id="blocks-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">قلعه بلوک‌ساز</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="blocks-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                عدد <span id="blocks-target">۳۲۴</span> را با بلوک‌های زیر بسازید:
+            </div>
+            
+            <div class="game-area">
+                <div class="blocks-toolbox">
+                    <div class="block-item" data-type="hundred" data-value="100">
+                        <div class="block-visual hundred-block">۱۰۰</div>
+                        <span>صفحه (۱۰۰)</span>
+                    </div>
+                    <div class="block-item" data-type="ten" data-value="10">
+                        <div class="block-visual ten-block">۱۰</div>
+                        <span>میله (۱۰)</span>
+                    </div>
+                    <div class="block-item" data-type="one" data-value="1">
+                        <div class="block-visual one-block">۱</div>
+                        <span>مکعب (۱)</span>
+                    </div>
+                </div>
+                
+                <div class="build-zone" id="build-zone">
+                    <div id="current-blocks"></div>
+                </div>
+                
+                <div class="blocks-controls">
+                    <button class="clear-btn" id="clear-blocks">پاک کردن</button>
+                    <button class="check-btn" id="check-blocks">بررسی جواب</button>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+    
+    <!-- بازی ۳: بازار خرید -->
+    <div id="market-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">بازار خرید</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="market-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                با <span id="wallet-amount">۵۷۰</span> سکه، خرید کنید و باقی‌مانده را حساب کنید.
+                هر بار سوال جدیدی خواهید داشت!
+            </div>
+            
+            <div class="game-area">
+                <div class="market-container">
+                    <div class="wallet-section">
+                        <h3>کیف پول شما</h3>
+                        <p style="font-size: 1.8rem; margin: 15px 0; color: var(--primary-purple); font-family: 'Lalezar', cursive;">
+                            موجودی: <span id="balance">۵۷۰</span> سکه
+                        </p>
+                        <p style="font-size: 1.3rem; color: var(--dark-text); margin-top: 10px;">
+                            هدف: <span id="market-question"></span>
+                        </p>
+                    </div>
+                    
+                    <div class="shops-grid">
+                        <div class="shop-item" data-item="موز" data-price="230">
+                            <div class="shop-icon">🍌</div>
+                            <h4>موز</h4>
+                            <div class="shop-price" id="banana-price">۲۳۰ سکه</div>
+                            <button class="buy-btn" data-item="موز">خرید</button>
+                        </div>
+                        <div class="shop-item" data-item="آبمیوه" data-price="170">
+                            <div class="shop-icon">🧃</div>
+                            <h4>آبمیوه</h4>
+                            <div class="shop-price" id="juice-price">۱۷۰ سکه</div>
+                            <button class="buy-btn" data-item="آبمیوه">خرید</button>
+                        </div>
+                        <div class="shop-item" data-item="سیب" data-price="150">
+                            <div class="shop-icon">🍎</div>
+                            <h4>سیب</h4>
+                            <div class="shop-price" id="apple-price">۱۵۰ سکه</div>
+                            <button class="buy-btn" data-item="سیب">خرید</button>
+                        </div>
+                        <div class="shop-item" data-item="شیرینی" data-price="120">
+                            <div class="shop-icon">🍩</div>
+                            <h4>شیرینی</h4>
+                            <div class="shop-price" id="cookie-price">۱۲۰ سکه</div>
+                            <button class="buy-btn" data-item="شیرینی">خرید</button>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-section">
+                        <h3 style="font-family: 'Lalezar', cursive; font-size: 1.8rem; color: var(--primary-purple); margin-bottom: 15px;">سبد خرید شما</h3>
+                        <div class="cart-items" id="cart-items">
+                            <!-- آیتم‌های خرید اینجا نمایش داده می‌شوند -->
+                        </div>
+                        <div class="cart-total">
+                            مجموع خرید: <span id="cart-total">۰</span> سکه
+                        </div>
+                        
+                        <div class="change-section">
+                            <button class="change-btn" id="calculate-change">
+                                محاسبه باقی‌مانده
+                            </button>
+                            <div class="change-display">
+                                باقی‌مانده: <span id="change-amount">۰</span> سکه
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+    
+    <!-- بازی ۴: جنگل رقم‌یاب -->
+    <div id="forest-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">جنگل رقم‌یاب</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="forest-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                روی برگ‌های درخت کلیک کنید تا رقم درست را پیدا کنید!
+            </div>
+            
+            <div class="game-area">
+                <div class="forest-container">
+                    <div class="owl-section">
+                        <div class="owl">🦉</div>
+                        <div class="owl-speech" id="owl-question">
+                            رقم دهگان عدد ۳۵۷ چیست؟
+                        </div>
+                    </div>
+                    
+                    <div class="trees-section">
+                        <div class="tree-container">
+                            <div class="tree">
+                                <!-- تنه درخت -->
+                                <div class="tree-trunk"></div>
+                                
+                                <!-- تاج درخت (برگ‌ها) -->
+                                <div class="tree-crown">
+                                    <div class="tree-crown-layer tree-crown-layer-1"></div>
+                                    <div class="tree-crown-layer tree-crown-layer-2"></div>
+                                    <div class="tree-crown-layer tree-crown-layer-3"></div>
+                                </div>
+                                
+                                <!-- برگ‌ها با اعداد -->
+                                <div class="leaves-container" id="tree-leaves">
+                                    <!-- برگ‌ها اینجا اضافه می‌شوند -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="forest-controls">
+                        <div class="score-box">
+                            <h4>امتیاز</h4>
+                            <div class="score-value" id="forest-score">۰</div>
+                        </div>
+                        <div class="timer-box">
+                            <h4>زمان</h4>
+                            <div class="timer-value" id="forest-timer">۶۰</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+    
+    <!-- بازی ۵: پارک خط اعداد -->
+    <div id="park-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">پارک خط اعداد</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="park-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                اسلایدر را حرکت دهید تا توپ به عدد هدف نزدیک شود، سپس پرتاب کنید!
+            </div>
+            
+            <div class="game-area">
+                <div class="park-container">
+                    <div class="target-display">
+                        عدد هدف: <span class="target-number" id="line-target">۴۵۰</span>
+                    </div>
+                    
+                    <div class="number-line-container">
+                        <div class="number-line" id="number-line"></div>
+                        <div class="number-markers">
+                            <div class="marker">۰</div>
+                            <div class="marker">۱۰۰</div>
+                            <div class="marker">۲۰۰</div>
+                            <div class="marker">۳۰۰</div>
+                            <div class="marker">۴۰۰</div>
+                            <div class="marker">۵۰۰</div>
+                            <div class="marker">۶۰۰</div>
+                            <div class="marker">۷۰۰</div>
+                            <div class="marker">۸۰۰</div>
+                            <div class="marker">۹۰۰</div>
+                            <div class="marker">۱۰۰۰</div>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" min="0" max="1000" value="0" class="slider" id="number-slider">
+                        </div>
+                        <div class="current-value">
+                            مقدار فعلی: <span id="current-value">۰</span>
+                        </div>
+                    </div>
+                    
+                    <div class="launch-section">
+                        <div class="ball" id="launch-ball">⚽</div>
+                        <button class="launch-btn" id="launch-button">پرتاب توپ!</button>
+                    </div>
+                    
+                    <div class="result-section">
+                        <div class="result-box">
+                            <h4>دقت</h4>
+                            <div class="result-value accuracy-value" id="accuracy-percent">۰%</div>
+                        </div>
+                        <div class="result-box">
+                            <h4>فاصله از هدف</h4>
+                            <div class="result-value distance-value" id="distance-value">۰</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+    
+    <!-- بازی ۶: کارخانه مرتب‌سازی -->
+    <div id="factory-game" class="game-screen">
+        <div class="game-header">
+            <button class="back-btn" data-back="main">
+                <i class="bi bi-arrow-right"></i> بازگشت به شهر
+            </button>
+            <h2 class="game-title">کارخانه مرتب‌سازی</h2>
+            <div class="player-info">
+                <div class="player-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="player-name" id="factory-player-name"></div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-instruction">
+                اعداد را بر اساس صدگان مرتب کنید و در سطل مناسب بیندازید!
+                زمان زیادی دارید، با دقت کار کنید.
+            </div>
+            
+            <div class="game-area">
+                <div class="factory-container">
+                    <div class="factory-info">
+                        <p>اعداد زیر را به سطل مناسب بکشید و رها کنید:</p>
+                        <p>برای سطل‌ها فرصت کافی دارید</p>
+                    </div>
+                    
+                    <div class="conveyor-belt" id="conveyor-belt">
+                        <!-- اعداد روی نوار نقاله -->
+                    </div>
+                    
+                    <div class="factory-controls">
+                        <div class="timer-container">
+                            <h4>زمان باقی‌مانده</h4>
+                            <div class="timer-value" id="factory-timer">۱۲۰</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bins-section">
+                        <div class="bin" id="bin-100">
+                            <div class="bin-range">۱۰۰ - ۱۹۹</div>
+                            <div class="bin-count" id="bin-100-count">۰</div>
+                            <div class="bin-label">صدگان کوچک</div>
+                        </div>
+                        <div class="bin" id="bin-500">
+                            <div class="bin-range">۵۰۰ - ۵۹۹</div>
+                            <div class="bin-count" id="bin-500-count">۰</div>
+                            <div class="bin-label">صدگان متوسط</div>
+                        </div>
+                        <div class="bin" id="bin-900">
+                            <div class="bin-range">۹۰۰ - ۹۹۹</div>
+                            <div class="bin-count" id="bin-900-count">۰</div>
+                            <div class="bin-label">صدگان بزرگ</div>
+                        </div>
+                    </div>
+                    
+                    <div class="factory-controls">
+                        <button class="next-btn" id="next-numbers">
+                            اعداد جدید
+                        </button>
+                        <button class="next-btn" id="reset-game" style="background-color: var(--primary-orange);">
+                            شروع مجدد
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="star-rating">
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                    <div class="star">★</div>
+                </div>
+            </div>
+            
+            <div class="designer-credit">
+                <i class="bi bi-palette-fill"></i> طراحی: سروناز سهرابی مهر
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM اصلی
+        const loginScreen = document.getElementById('login-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const startButton = document.getElementById('start-button');
+        const studentNameInput = document.getElementById('student-name');
+        const displayName = document.getElementById('display-name');
+        const gameBuildings = document.querySelectorAll('.game-building');
+        const gameScreens = document.querySelectorAll('.game-screen');
+        const backButtons = document.querySelectorAll('.back-btn');
+        
+        // اطلاعات بازیکن
+        let playerName = "";
+        let playerStars = {
+            tower: 0,
+            blocks: 0,
+            market: 0,
+            forest: 0,
+            park: 0,
+            factory: 0
+        };
+        
+        // تابع تبدیل اعداد فارسی به انگلیسی
+        function persianToEnglish(numberStr) {
+            const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            const englishNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+            
+            let result = '';
+            for (let i = 0; i < numberStr.length; i++) {
+                const char = numberStr[i];
+                const index = persianNumbers.indexOf(char);
+                if (index !== -1) {
+                    result += englishNumbers[index];
+                } else {
+                    result += char;
+                }
+            }
+            return result;
+        }
+        
+        // تابع تبدیل اعداد انگلیسی به فارسی
+        function englishToPersian(number) {
+            const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            const englishNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+            
+            const numberStr = number.toString();
+            let result = '';
+            for (let i = 0; i < numberStr.length; i++) {
+                const char = numberStr[i];
+                const index = englishNumbers.indexOf(char);
+                if (index !== -1) {
+                    result += persianNumbers[index];
+                } else {
+                    result += char;
+                }
+            }
+            return result;
+        }
+        
+        // تابع نمایش پیام زیبا
+        function showCustomAlert(message, type = 'success', duration = 3000) {
+            const alert = document.createElement('div');
+            alert.className = `custom-alert ${type}`;
+            
+            let icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'info') icon = 'ℹ️';
+            
+            alert.innerHTML = `
+                <span class="alert-icon">${icon}</span>
+                <div>${message}</div>
+                <button class="alert-close">باشه</button>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // بستن با کلیک
+            const closeBtn = alert.querySelector('.alert-close');
+            closeBtn.addEventListener('click', () => {
+                alert.remove();
+            });
+            
+            // بستن خودکار بعد از مدت زمان مشخص
+            if (duration > 0) {
+                setTimeout(() => {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, duration);
+            }
+        }
+        
+        // تابع شروع بازی
+        startButton.addEventListener('click', function() {
+            const name = studentNameInput.value.trim();
+            if (name === "") {
+                showCustomAlert("لطفاً نام خود را وارد کنید!", 'error');
+                studentNameInput.focus();
+                return;
+            }
+            
+            playerName = name;
+            displayName.textContent = playerName;
+            
+            // به روزرسانی نام بازیکن در تمام بازی‌ها
+            document.querySelectorAll('.player-name').forEach(el => {
+                el.textContent = playerName;
+            });
+            
+            // پنهان کردن صفحه ورود و نمایش صفحه اصلی
+            loginScreen.style.opacity = '0';
+            setTimeout(() => {
+                loginScreen.style.display = 'none';
+                mainScreen.style.display = 'block';
+                showFlowers();
+                showConfetti();
+            }, 800);
+        });
+        
+        // تابع نمایش گل‌های پرتابی
+        function showFlowers() {
+            const flowers = ['🌸', '🌼', '🌺', '🌻', '🌷', '💐', '🥀', '🌹'];
+            
+            for (let i = 0; i < 30; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'reward-flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.top = '100vh';
+                flower.style.color = getRandomColor();
+                flower.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                
+                document.body.appendChild(flower);
+                
+                // تنظیم انیمیشن
+                const animation = flower.animate([
+                    { 
+                        opacity: 1,
+                        transform: 'translateY(0) rotate(0deg)' 
+                    },
+                    { 
+                        opacity: 0,
+                        transform: `translateY(-${Math.random() * 500 + 500}px) rotate(${Math.random() * 720}deg)`
+                    }
+                ], {
+                    duration: 3000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => flower.remove();
+            }
+        }
+        
+        // تابع نمایش کانفتی
+        function showConfetti() {
+            const colors = [
+                '#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#9D4EDD'
+            ];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.opacity = '1';
+                
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // تابع رنگ تصادفی
+        function getRandomColor() {
+            const colors = [
+                '#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#9D4EDD',
+                '#FF8E53', '#3D5A80', '#98C1D9', '#EE6C4D', '#293241'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // رفتن به بازی انتخاب شده
+        gameBuildings.forEach(building => {
+            building.addEventListener('click', function() {
+                const gameId = this.getAttribute('data-game');
+                mainScreen.style.display = 'none';
+                
+                // نمایش بازی انتخاب شده
+                document.getElementById(gameId).style.display = 'block';
+                
+                // راه‌اندازی بازی مربوطه
+                switch(gameId) {
+                    case 'tower-game':
+                        initTowerGame();
+                        break;
+                    case 'blocks-game':
+                        initBlocksGame();
+                        break;
+                    case 'market-game':
+                        initMarketGame();
+                        break;
+                    case 'forest-game':
+                        initForestGame();
+                        break;
+                    case 'park-game':
+                        initParkGame();
+                        break;
+                    case 'factory-game':
+                        initFactoryGame();
+                        break;
+                }
+            });
+        });
+        
+        // بازگشت به صفحه اصلی
+        backButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-back');
+                
+                // پنهان کردن تمام بازی‌ها
+                gameScreens.forEach(screen => {
+                    screen.style.display = 'none';
+                });
+                
+                // نمایش صفحه اصلی
+                if (target === 'main') {
+                    mainScreen.style.display = 'block';
+                }
+            });
+        });
+        
+        // تایپ نام با فونت فارسی
+        studentNameInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^آ-ی ء-ي\s]/g, '');
+        });
+        
+        // ایجاد انیمیشن برای ساختمان‌های صفحه ورود
+        function animateBuildings() {
+            const buildings = document.querySelectorAll('.building');
+            buildings.forEach((building, index) => {
+                building.style.animationDelay = `${index * 0.5}s`;
+            });
+        }
+        
+        animateBuildings();
+        
+        // فشار دادن دکمه Enter برای شروع
+        studentNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                startButton.click();
+            }
+        });
+        
+        // فوکوس خودکار روی فیلد نام
+        window.onload = function() {
+            studentNameInput.focus();
+        };
+        
+        // ============ بازی ۱: برج جدول‌بندی ============
+        function initTowerGame() {
+            const targetNumber = document.getElementById('target-number');
+            const numberPieces = document.querySelectorAll('#tower-game .piece');
+            const towerFloors = {
+                hundreds: document.getElementById('hundreds-floor'),
+                tens: document.getElementById('tens-floor'),
+                ones: document.getElementById('ones-floor')
+            };
+            
+            // تابع تولید اعداد تصادفی فارسی
+            function generateRandomNumber() {
+                const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+                let num = "";
+                for (let i = 0; i < 3; i++) {
+                    num += digits[Math.floor(Math.random() * 10)];
+                }
+                return num;
+            }
+            
+            // تنظیم بازی جدید
+            function setupNewGame() {
+                const randomNum = generateRandomNumber();
+                targetNumber.textContent = randomNum;
+                
+                const digits = randomNum.split('');
+                numberPieces.forEach((piece, index) => {
+                    piece.textContent = digits[index];
+                    piece.setAttribute('data-value', digits[index]);
+                    piece.style.visibility = 'visible';
+                    piece.style.position = 'static';
+                    piece.style.opacity = '1';
+                });
+                
+                towerFloors.hundreds.textContent = 'صدگان';
+                towerFloors.tens.textContent = 'دهگان';
+                towerFloors.ones.textContent = 'یکان';
+            }
+            
+            // فعال کردن کشیدن و رها کردن
+            let draggedPiece = null;
+            
+            numberPieces.forEach(piece => {
+                piece.addEventListener('mousedown', startDrag);
+                piece.addEventListener('touchstart', startDrag);
+            });
+            
+            function startDrag(e) {
+                draggedPiece = this;
+                draggedPiece.classList.add('dragging');
+                
+                if (e.type === 'touchstart') {
+                    e.preventDefault();
+                }
+                
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('touchmove', drag);
+                document.addEventListener('mouseup', endDrag);
+                document.addEventListener('touchend', endDrag);
+            }
+            
+            function drag(e) {
+                if (!draggedPiece) return;
+                
+                let clientX, clientY;
+                
+                if (e.type === 'mousemove') {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                } else if (e.type === 'touchmove') {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                    e.preventDefault();
+                }
+                
+                draggedPiece.style.position = 'fixed';
+                draggedPiece.style.left = (clientX - 40) + 'px';
+                draggedPiece.style.top = (clientY - 40) + 'px';
+                draggedPiece.style.zIndex = '1000';
+            }
+            
+            function endDrag(e) {
+                if (!draggedPiece) return;
+                
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', endDrag);
+                document.removeEventListener('touchend', endDrag);
+                
+                draggedPiece.classList.remove('dragging');
+                
+                // بررسی اگر روی طبقه‌ای رها شده
+                const floors = Object.values(towerFloors);
+                let droppedOnFloor = false;
+                
+                floors.forEach(floor => {
+                    const rect = floor.getBoundingClientRect();
+                    let clientX, clientY;
+                    
+                    if (e.type === 'mouseup') {
+                        clientX = e.clientX;
+                        clientY = e.clientY;
+                    } else if (e.type === 'touchend') {
+                        if (!e.changedTouches || e.changedTouches.length === 0) return;
+                        clientX = e.changedTouches[0].clientX;
+                        clientY = e.changedTouches[0].clientY;
+                    }
+                    
+                    if (clientX >= rect.left && clientX <= rect.right &&
+                        clientY >= rect.top && clientY <= rect.bottom) {
+                        
+                        const pieceValue = draggedPiece.getAttribute('data-value');
+                        const floorType = floor.id.replace('-floor', '');
+                        const targetNum = targetNumber.textContent;
+                        let correct = false;
+                        
+                        if (floorType === 'hundreds' && pieceValue === targetNum[0]) {
+                            correct = true;
+                        } else if (floorType === 'tens' && pieceValue === targetNum[1]) {
+                            correct = true;
+                        } else if (floorType === 'ones' && pieceValue === targetNum[2]) {
+                            correct = true;
+                        }
+                        
+                        if (correct) {
+                            floor.textContent = pieceValue;
+                            floor.style.fontSize = '2.5rem';
+                            draggedPiece.style.opacity = '0';
+                            draggedPiece.style.visibility = 'hidden';
+                            
+                            // بررسی اگر همه قطعات درست قرار گرفته‌اند
+                            const allPiecesHidden = Array.from(numberPieces).every(p => p.style.visibility === 'hidden');
+                            if (allPiecesHidden) {
+                                setTimeout(() => {
+                                    showCustomAlert(`آفرین ${playerName}! شما برج را درست چیدید!`);
+                                    updateStars('tower', 3);
+                                    showFlowers();
+                                    showConfetti();
+                                    
+                                    // ریست بازی
+                                    setTimeout(setupNewGame, 1000);
+                                }, 500);
+                            }
+                        } else {
+                            showCustomAlert('این رقم برای این طبقه مناسب نیست! دوباره تلاش کن.', 'error');
+                            draggedPiece.style.position = 'static';
+                        }
+                        
+                        droppedOnFloor = true;
+                    }
+                });
+                
+                if (!droppedOnFloor) {
+                    draggedPiece.style.position = 'static';
+                }
+                
+                draggedPiece = null;
+            }
+            
+            setupNewGame();
+        }
+        
+        // ============ بازی ۲: قلعه بلوک‌ساز ============
+        function initBlocksGame() {
+            const blocksTarget = document.getElementById('blocks-target');
+            const blockItems = document.querySelectorAll('.block-item');
+            const buildZone = document.getElementById('build-zone');
+            const clearBtn = document.getElementById('clear-blocks');
+            const checkBtn = document.getElementById('check-blocks');
+            const currentBlocks = document.getElementById('current-blocks');
+            
+            let currentTotal = 0;
+            let targetNumber = 324;
+            
+            blocksTarget.textContent = englishToPersian(targetNumber);
+            
+            blockItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const value = parseInt(this.getAttribute('data-value'));
+                    const type = this.getAttribute('data-type');
+                    const text = this.querySelector('.block-visual').textContent;
+                    
+                    // ایجاد یک بلوک جدید
+                    const block = document.createElement('div');
+                    block.className = 'block-visual ' + type + '-block';
+                    block.textContent = text;
+                    block.style.width = '80px';
+                    block.style.height = '80px';
+                    block.style.margin = '5px';
+                    block.style.cursor = 'pointer';
+                    block.setAttribute('data-value', value);
+                    
+                    block.addEventListener('click', function() {
+                        this.remove();
+                        updateCurrentTotal(-value);
+                    });
+                    
+                    currentBlocks.appendChild(block);
+                    updateCurrentTotal(value);
+                });
+            });
+            
+            function updateCurrentTotal(value) {
+                currentTotal += value;
+                
+                // نمایش مجموع فعلی
+                const totalDisplay = document.querySelector('.total-display');
+                if (!totalDisplay) {
+                    const display = document.createElement('div');
+                    display.className = 'total-display';
+                    display.style.cssText = 'font-family: Lalezar, cursive; font-size: 1.8rem; color: var(--primary-purple); margin: 10px 0;';
+                    display.innerHTML = `مجموع: <span id="current-total">${englishToPersian(currentTotal)}</span>`;
+                    buildZone.insertBefore(display, currentBlocks);
+                } else {
+                    document.getElementById('current-total').textContent = englishToPersian(currentTotal);
+                }
+            }
+            
+            clearBtn.addEventListener('click', function() {
+                currentBlocks.innerHTML = '';
+                currentTotal = 0;
+                const totalDisplay = document.querySelector('.total-display');
+                if (totalDisplay) {
+                    totalDisplay.innerHTML = `مجموع: <span id="current-total">${englishToPersian(0)}</span>`;
+                }
+            });
+            
+            checkBtn.addEventListener('click', function() {
+                if (currentTotal === targetNumber) {
+                    showCustomAlert(`آفرین ${playerName}! عدد ${englishToPersian(targetNumber)} را درست ساختی!`);
+                    updateStars('blocks', 3);
+                    showFlowers();
+                    showConfetti();
+                    
+                    // تولید عدد جدید
+                    targetNumber = Math.floor(Math.random() * 900) + 100;
+                    blocksTarget.textContent = englishToPersian(targetNumber);
+                    clearBtn.click();
+                } else {
+                    showCustomAlert(`مجموع فعلی ${englishToPersian(currentTotal)} است. دوباره تلاش کن!`, 'error');
+                }
+            });
+        }
+        
+        // ============ بازی ۳: بازار خرید ============
+        function initMarketGame() {
+            const walletAmount = document.getElementById('wallet-amount');
+            const balance = document.getElementById('balance');
+            const buyButtons = document.querySelectorAll('.buy-btn');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const changeAmount = document.getElementById('change-amount');
+            const calculateChangeBtn = document.getElementById('calculate-change');
+            const marketQuestion = document.getElementById('market-question');
+            const bananaPrice = document.getElementById('banana-price');
+            const juicePrice = document.getElementById('juice-price');
+            const applePrice = document.getElementById('apple-price');
+            const cookiePrice = document.getElementById('cookie-price');
+            
+            let totalSpent = 0;
+            let shoppingCart = [];
+            let currentBalance = 0;
+            let targetChange = 0;
+            
+            // ایجاد سوال تصادفی
+            function createRandomQuestion() {
+                // تولید اعداد تصادفی برای قیمت‌ها
+                const prices = {
+                    banana: Math.floor(Math.random() * 200) + 100, // 100-300
+                    juice: Math.floor(Math.random() * 150) + 80,   // 80-230
+                    apple: Math.floor(Math.random() * 120) + 60,   // 60-180
+                    cookie: Math.floor(Math.random() * 100) + 50   // 50-150
+                };
+                
+                // انتخاب دو آیتم تصادفی برای خرید
+                const items = ['banana', 'juice', 'apple', 'cookie'];
+                const shuffled = [...items].sort(() => 0.5 - Math.random());
+                const selectedItems = shuffled.slice(0, 2);
+                
+                // محاسبه موجودی اولیه (حداقل 100 بیشتر از مجموع دو آیتم)
+                const totalCost = prices[selectedItems[0]] + prices[selectedItems[1]];
+                currentBalance = totalCost + Math.floor(Math.random() * 200) + 100;
+                
+                // محاسبه باقی‌مانده هدف
+                targetChange = currentBalance - totalCost;
+                
+                // به‌روزرسانی نمایش
+                walletAmount.textContent = englishToPersian(currentBalance);
+                balance.textContent = englishToPersian(currentBalance);
+                
+                // به‌روزرسانی قیمت‌ها
+                bananaPrice.textContent = englishToPersian(prices.banana) + ' سکه';
+                juicePrice.textContent = englishToPersian(prices.juice) + ' سکه';
+                applePrice.textContent = englishToPersian(prices.apple) + ' سکه';
+                cookiePrice.textContent = englishToPersian(prices.cookie) + ' سکه';
+                
+                // به‌روزرسانی data-price
+                document.querySelector('[data-item="موز"]').setAttribute('data-price', prices.banana);
+                document.querySelector('[data-item="آبمیوه"]').setAttribute('data-price', prices.juice);
+                document.querySelector('[data-item="سیب"]').setAttribute('data-price', prices.apple);
+                document.querySelector('[data-item="شیرینی"]').setAttribute('data-price', prices.cookie);
+                
+                // ایجاد سوال
+                const itemNames = {
+                    banana: 'موز',
+                    juice: 'آبمیوه',
+                    apple: 'سیب',
+                    cookie: 'شیرینی'
+                };
+                
+                marketQuestion.textContent = 
+                    `${itemNames[selectedItems[0]]} (${englishToPersian(prices[selectedItems[0]])}) و ` +
+                    `${itemNames[selectedItems[1]]} (${englishToPersian(prices[selectedItems[1]])}) بخرید. ` +
+                    `باقی‌مانده چقدر می‌شود؟`;
+                
+                // ریست متغیرها
+                totalSpent = 0;
+                shoppingCart = [];
+                cartTotal.textContent = englishToPersian(0);
+                changeAmount.textContent = englishToPersian(0);
+                cartItems.innerHTML = '';
+                
+                // فعال کردن دوباره دکمه‌های خرید
+                buyButtons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.textContent = 'خرید';
+                });
+                
+                return { prices, selectedItems, targetChange };
+            }
+            
+            let currentQuestion = createRandomQuestion();
+            
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const shop = this.closest('.shop-item');
+                    const item = shop.getAttribute('data-item');
+                    const price = parseInt(shop.getAttribute('data-price'));
+                    
+                    // تبدیل موجودی فارسی به انگلیسی برای محاسبه
+                    const currentBalanceNum = parseInt(persianToEnglish(balance.textContent));
+                    
+                    if (currentBalanceNum >= price) {
+                        // اضافه کردن به سبد خرید
+                        shoppingCart.push({item, price});
+                        
+                        // به‌روزرسانی سبد خرید
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        cartItem.innerHTML = `
+                            <span>${item}</span>
+                            <span>${englishToPersian(price)} سکه</span>
+                        `;
+                        cartItems.appendChild(cartItem);
+                        
+                        // به‌روزرسانی مجموع
+                        totalSpent += price;
+                        cartTotal.textContent = englishToPersian(totalSpent);
+                        
+                        // به‌روزرسانی موجودی
+                        const newBalance = currentBalanceNum - price;
+                        balance.textContent = englishToPersian(newBalance);
+                        
+                        // اگر موجودی کم شد
+                        if (newBalance < 50) {
+                            showCustomAlert('موجودی شما خیلی کم است!', 'info');
+                        }
+                    } else {
+                        showCustomAlert('موجودی کافی نیست!', 'error');
+                        this.disabled = true;
+                        this.textContent = 'ناموجود';
+                    }
+                });
+            });
+            
+            calculateChangeBtn.addEventListener('click', function() {
+                const remaining = parseInt(persianToEnglish(balance.textContent));
+                changeAmount.textContent = englishToPersian(remaining);
+                
+                // بررسی پاسخ صحیح
+                if (remaining === targetChange) {
+                    showCustomAlert(`آفرین ${playerName}! حساب‌رسی درستی انجام دادی!`);
+                    updateStars('market', 3);
+                    showFlowers();
+                    showConfetti();
+                    
+                    // ایجاد سوال جدید بعد از 2 ثانیه
+                    setTimeout(() => {
+                        currentQuestion = createRandomQuestion();
+                        showCustomAlert('سوال جدید! دوباره امتحان کن.', 'info');
+                    }, 2000);
+                } else {
+                    showCustomAlert(`باقی‌مانده شما ${englishToPersian(remaining)} سکه است. دوباره حساب کن!`, 'error');
+                }
+            });
+        }
+        
+        // ============ بازی ۴: جنگل رقم‌یاب ============
+        function initForestGame() {
+            const owlQuestion = document.getElementById('owl-question');
+            const treeLeaves = document.getElementById('tree-leaves');
+            const forestScore = document.getElementById('forest-score');
+            const forestTimer = document.getElementById('forest-timer');
+            
+            let score = 0;
+            let timeLeft = 60; // افزایش زمان به 60 ثانیه
+            let currentQuestion = {};
+            let timerInterval;
+            
+            forestScore.textContent = englishToPersian(0);
+            forestTimer.textContent = englishToPersian(60);
+            
+            // تایمر بازی
+            function startTimer() {
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    forestTimer.textContent = englishToPersian(timeLeft);
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        showCustomAlert(`زمان به پایان رسید! امتیاز شما: ${englishToPersian(score)}`, 'info');
+                        updateStars('forest', Math.min(3, Math.floor(score / 10)));
+                        setTimeout(() => {
+                            score = 0;
+                            timeLeft = 60;
+                            forestScore.textContent = englishToPersian(0);
+                            forestTimer.textContent = englishToPersian(60);
+                            createNewQuestion();
+                            startTimer();
+                        }, 2000);
+                    }
+                }, 1000);
+            }
+            
+            // ایجاد سوال جدید
+            function createNewQuestion() {
+                const number = Math.floor(Math.random() * 900) + 100;
+                const digitTypes = ['صدگان', 'دهگان', 'یکان'];
+                const randomType = digitTypes[Math.floor(Math.random() * 3)];
+                let correctDigit;
+                
+                if (randomType === 'صدگان') {
+                    correctDigit = Math.floor(number / 100);
+                } else if (randomType === 'دهگان') {
+                    correctDigit = Math.floor((number % 100) / 10);
+                } else {
+                    correctDigit = number % 10;
+                }
+                
+                currentQuestion = {
+                    number,
+                    type: randomType,
+                    correctDigit
+                };
+                
+                owlQuestion.textContent = `رقم ${randomType} عدد ${englishToPersian(number)} چیست؟`;
+                
+                // ایجاد برگ‌ها با اعداد مختلف
+                treeLeaves.innerHTML = '';
+                const digits = new Set();
+                digits.add(correctDigit);
+                
+                // اضافه کردن ۸ رقم تصادفی دیگر
+                while (digits.size < 9) {
+                    digits.add(Math.floor(Math.random() * 10));
+                }
+                
+                const digitsArray = Array.from(digits);
+                shuffleArray(digitsArray);
+                
+                digitsArray.forEach(digit => {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'leaf';
+                    leaf.textContent = englishToPersian(digit);
+                    leaf.setAttribute('data-digit', digit);
+                    leaf.addEventListener('click', function() {
+                        checkAnswer(parseInt(this.getAttribute('data-digit')));
+                    });
+                    treeLeaves.appendChild(leaf);
+                });
+            }
+            
+            function checkAnswer(selectedDigit) {
+                if (selectedDigit === currentQuestion.correctDigit) {
+                    score += 10;
+                    forestScore.textContent = englishToPersian(score);
+                    showCustomAlert('آفرین! پاسخ درست است!');
+                    showFlowers();
+                    createNewQuestion();
+                } else {
+                    showCustomAlert('پاسخ نادرست! دوباره تلاش کن.', 'error');
+                }
+            }
+            
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            createNewQuestion();
+            startTimer();
+        }
+        
+        // ============ بازی ۵: پارک خط اعداد ============
+        function initParkGame() {
+            const lineTarget = document.getElementById('line-target');
+            const numberSlider = document.getElementById('number-slider');
+            const launchButton = document.getElementById('launch-button');
+            const accuracyPercent = document.getElementById('accuracy-percent');
+            const distanceValue = document.getElementById('distance-value');
+            const currentValue = document.getElementById('current-value');
+            const ball = document.getElementById('launch-ball');
+            
+            let target = 450;
+            let attempts = 0;
+            let totalAccuracy = 0;
+            
+            lineTarget.textContent = englishToPersian(target);
+            currentValue.textContent = englishToPersian(0);
+            
+            // به‌روزرسانی مقدار فعلی اسلایدر
+            numberSlider.addEventListener('input', function() {
+                currentValue.textContent = englishToPersian(this.value);
+            });
+            
+            launchButton.addEventListener('click', function() {
+                const selectedValue = parseInt(numberSlider.value);
+                const distance = Math.abs(target - selectedValue);
+                const accuracy = Math.max(0, 100 - (distance / 10));
+                
+                distanceValue.textContent = englishToPersian(distance);
+                accuracyPercent.textContent = `${accuracy.toFixed(1)}%`;
+                
+                // انیمیشن پرتاب توپ
+                ball.style.transition = 'transform 1s ease-out';
+                const moveDistance = (selectedValue / 1000) * 600 - 300;
+                ball.style.transform = `translateX(${moveDistance}px) translateY(-200px)`;
+                
+                setTimeout(() => {
+                    ball.style.transform = 'translateY(0)';
+                }, 1000);
+                
+                attempts++;
+                totalAccuracy += accuracy;
+                
+                if (distance <= 50) {
+                    showCustomAlert(`عالی! نزدیک هدف هستید! دقت: ${accuracy.toFixed(1)}%`);
+                    updateStars('park', Math.min(3, Math.floor(totalAccuracy / 100)));
+                    showFlowers();
+                    showConfetti();
+                    
+                    // ایجاد هدف جدید
+                    target = Math.floor(Math.random() * 900) + 100;
+                    lineTarget.textContent = englishToPersian(target);
+                    
+                    if (attempts >= 3) {
+                        setTimeout(() => {
+                            showCustomAlert(`بازی تمام شد! میانگین دقت شما: ${(totalAccuracy/attempts).toFixed(1)}%`, 'info');
+                            attempts = 0;
+                            totalAccuracy = 0;
+                        }, 1000);
+                    }
+                } else {
+                    showCustomAlert(`فاصله از هدف: ${englishToPersian(distance)}. دوباره امتحان کن!`, 'info');
+                }
+            });
+        }
+        
+        // ============ بازی ۶: کارخانه مرتب‌سازی ============
+        function initFactoryGame() {
+            const conveyorBelt = document.getElementById('conveyor-belt');
+            const bins = {
+                100: document.getElementById('bin-100'),
+                500: document.getElementById('bin-500'),
+                900: document.getElementById('bin-900')
+            };
+            const binCounts = {
+                100: document.getElementById('bin-100-count'),
+                500: document.getElementById('bin-500-count'),
+                900: document.getElementById('bin-900-count')
+            };
+            const nextNumbersBtn = document.getElementById('next-numbers');
+            const resetGameBtn = document.getElementById('reset-game');
+            const factoryTimer = document.getElementById('factory-timer');
+            
+            let sortedCount = 0;
+            let totalNumbers = 0;
+            let timeLeft = 120; // افزایش زمان به 120 ثانیه
+            let timerInterval;
+            
+            factoryTimer.textContent = englishToPersian(timeLeft);
+            
+            // تایمر بازی
+            function startTimer() {
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    factoryTimer.textContent = englishToPersian(timeLeft);
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        showCustomAlert('زمان به پایان رسید! بازی تمام شد.', 'info');
+                        setTimeout(() => {
+                            resetGame();
+                        }, 2000);
+                    }
+                }, 1000);
+            }
+            
+            // ایجاد اعداد تصادفی
+            function createNumbers() {
+                conveyorBelt.innerHTML = '';
+                sortedCount = 0;
+                totalNumbers = 6;
+                
+                for (let i = 0; i < totalNumbers; i++) {
+                    const number = Math.floor(Math.random() * 900) + 100;
+                    const numberBox = document.createElement('div');
+                    numberBox.className = 'number-box';
+                    numberBox.textContent = englishToPersian(number);
+                    numberBox.setAttribute('data-number', number);
+                    numberBox.draggable = true;
+                    
+                    numberBox.addEventListener('dragstart', function(e) {
+                        e.dataTransfer.setData('text/plain', number);
+                        this.classList.add('dragging');
+                        showCustomAlert('عدد را به سطل مناسب بکشید', 'info', 1500);
+                    });
+                    
+                    numberBox.addEventListener('dragend', function() {
+                        this.classList.remove('dragging');
+                    });
+                    
+                    conveyorBelt.appendChild(numberBox);
+                }
+                
+                // تنظیم drop zone برای سطل‌ها
+                Object.keys(bins).forEach(binKey => {
+                    const bin = bins[binKey];
+                    const binNumber = parseInt(binKey);
+                    
+                    bin.addEventListener('dragover', function(e) {
+                        e.preventDefault();
+                        this.classList.add('over');
+                    });
+                    
+                    bin.addEventListener('dragleave', function() {
+                        this.classList.remove('over');
+                    });
+                    
+                    bin.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        this.classList.remove('over');
+                        const number = parseInt(e.dataTransfer.getData('text/plain'));
+                        const box = document.querySelector(`[data-number="${number}"]`);
+                        
+                        if (box) {
+                            const hundredsDigit = Math.floor(number / 100);
+                            const binHundreds = binNumber / 100;
+                            
+                            if (hundredsDigit === binHundreds) {
+                                box.style.backgroundColor = 'var(--primary-green)';
+                                box.style.opacity = '0.5';
+                                box.draggable = false;
+                                sortedCount++;
+                                
+                                // به‌روزرسانی شمارش سطل
+                                const currentCount = parseInt(persianToEnglish(binCounts[binKey].textContent));
+                                binCounts[binKey].textContent = englishToPersian(currentCount + 1);
+                                
+                                showCustomAlert('آفرین! عدد در سطل درست قرار گرفت!');
+                                
+                                if (sortedCount === totalNumbers) {
+                                    setTimeout(() => {
+                                        showCustomAlert(`آفرین ${playerName}! همه اعداد را درست مرتب کردی!`);
+                                        updateStars('factory', 3);
+                                        showFlowers();
+                                        showConfetti();
+                                        clearInterval(timerInterval);
+                                    }, 500);
+                                }
+                            } else {
+                                box.style.backgroundColor = 'var(--primary-orange)';
+                                setTimeout(() => {
+                                    box.style.backgroundColor = 'var(--primary-blue)';
+                                }, 500);
+                                showCustomAlert('این عدد برای این سطل مناسب نیست!', 'error');
+                            }
+                        }
+                    });
+                });
+            }
+            
+            // ریست بازی
+            function resetGame() {
+                Object.values(binCounts).forEach(count => {
+                    count.textContent = englishToPersian(0);
+                });
+                timeLeft = 120;
+                factoryTimer.textContent = englishToPersian(timeLeft);
+                createNumbers();
+                startTimer();
+            }
+            
+            nextNumbersBtn.addEventListener('click', function() {
+                resetGame();
+            });
+            
+            resetGameBtn.addEventListener('click', function() {
+                resetGame();
+                showCustomAlert('بازی ریست شد! دوباره شروع کن.', 'info');
+            });
+            
+            createNumbers();
+            startTimer();
+        }
+        
+        // تابع به‌روزرسانی ستاره‌ها
+        function updateStars(game, stars) {
+            playerStars[game] = stars;
+            const starElements = document.querySelectorAll(`#${game} .star`);
+            
+            starElements.forEach((star, index) => {
+                if (index < stars) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
